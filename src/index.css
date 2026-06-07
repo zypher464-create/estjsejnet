@@ -1,0 +1,114 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Custom Deep Cybersecurity/Cyberpunk Space Backgrounds */
+  --color-slate-950: #04020a; /* Cyber pitch black */
+  --color-slate-900: #0a0618; /* Intense dark cyber-violet */
+  --color-slate-850: #120b29; /* Dark slate-purple */
+  --color-slate-800: #1a103c; /* Midnight purple borders */
+  --color-slate-700: #291a5c;
+  --color-slate-600: #3f2a89;
+  --color-slate-500: #7b5fd6;
+  --color-slate-450: #7b5fd6;
+  --color-slate-400: #9e85f0;
+  --color-slate-355: #cabcf7;
+  --color-slate-350: #cabcf7;
+  --color-slate-300: #e2daff;
+  --color-slate-250: #f1edff;
+  --color-slate-200: #f8f7ff;
+  --color-slate-100: #ffffff;
+
+  /* Neon Cyan Theme (mapped from Emerald for instant global coverage) */
+  --color-emerald-950: #011116; /* Deep cyber pitch-teal */
+  --color-emerald-900: #02232d; /* Intense dark teal-cyan */
+  --color-emerald-800: #034457; /* Cyan border highlights */
+  --color-emerald-700: #046581;
+  --color-emerald-600: #00b0dc;
+  --color-emerald-500: #00f0ff; /* ELECTRIC NEON CYAN */
+  --color-emerald-450: #00f0ff;
+  --color-emerald-405: #3ff4ff;
+  --color-emerald-400: #57f6ff;
+  --color-emerald-300: #8ffaff;
+
+  /* Cyberpunk Hot Pink Theme (mapped from Blue for instant global coverage) */
+  --color-blue-950: #16010b; /* Deep twilight fuchsia */
+  --color-blue-900: #2c0217; /* Dark berry fuchsia */
+  --color-blue-800: #4d0328;
+  --color-blue-700: #7a0440;
+  --color-blue-600: #b8055f;
+  --color-blue-500: #ff007f; /* NEON CYBERPUNK PINK */
+  --color-blue-450: #ff007f;
+  --color-blue-400: #ff3399;
+  --color-blue-300: #ff80bf;
+
+  /* Cybernetic Neon Purple & Radiant Amber (mapped from Amber) */
+  --color-amber-950: #12001c; /* Deep shadow violet */
+  --color-amber-900: #230038; /* Dark cyber orchid */
+  --color-amber-800: #44006c;
+  --color-amber-700: #6700a4;
+  --color-amber-600: #9300eb;
+  --color-amber-500: #bd00ff; /* NEON VIOLET / CYBER ORCHID */
+  --color-amber-450: #bd00ff;
+  --color-amber-400: #cf3fff;
+  --color-amber-300: #e28eff;
+  --color-amber-200: #f1c7ff;
+
+  /* Neon Red alerts (mapped from Rose/Red) */
+  --color-rose-950: #1a0006;
+  --color-rose-900: #2f010c;
+  --color-rose-800: #520216;
+  --color-rose-700: #850324;
+  --color-rose-600: #be0434;
+  --color-rose-500: #ff0044; /* CYBER CRIMSON */
+  --color-rose-450: #ff0044;
+  --color-rose-400: #ff3b6d;
+  --color-rose-300: #ff8ca6;
+}
+
+@layer base {
+  body {
+    @apply font-sans bg-slate-950 text-slate-100 antialiased selection:bg-emerald-500 selection:text-slate-900;
+    background-image: 
+      radial-gradient(circle at 10% 20%, rgba(189, 0, 255, 0.05) 0%, transparent 40%),
+      radial-gradient(circle at 90% 80%, rgba(0, 240, 255, 0.04) 0%, transparent 45%);
+    background-attachment: fixed;
+  }
+}
+
+/* Elegant fade-in animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Custom Cyber Grid/Scanlines Overlay for immersive sci-fi sport aesthetics */
+.cyber-panel-glow {
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.15), inset 0 0 10px rgba(0, 240, 255, 0.05);
+  border-color: rgba(0, 240, 255, 0.25) !important;
+}
+
+.cyber-panel-glow-pink {
+  box-shadow: 0 0 15px rgba(255, 0, 127, 0.15), inset 0 0 10px rgba(255, 0, 127, 0.05);
+  border-color: rgba(255, 0, 127, 0.25) !important;
+}
+
+.cyber-panel-glow-purple {
+  box-shadow: 0 0 15px rgba(189, 0, 255, 0.15), inset 0 0 10px rgba(189, 0, 255, 0.05);
+  border-color: rgba(189, 0, 255, 0.25) !important;
+}
+
+

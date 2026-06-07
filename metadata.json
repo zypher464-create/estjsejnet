@@ -1,0 +1,6 @@
+{
+  "name": "World Cup Fantasy",
+  "description": "A feature-rich fantasy football platform where managers draft real World Cup players, manage budget strategies, and simulate live matches.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
