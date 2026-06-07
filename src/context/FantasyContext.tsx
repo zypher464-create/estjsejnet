@@ -8,6 +8,7 @@ import { Player, Fixture, UserSquad, LeaderboardEntry, PrivateLeague, HeadToHead
 import { INITIAL_PLAYERS, INITIAL_FIXTURES, GLOBAL_LEADERBOARD, INITIAL_ACHIEVEMENTS } from "../data";
 import { PointsEngine } from "../services/PointsEngine";
 import { LeaderboardService } from "../services/LeaderboardService";
+import { supabase } from "../supabaseClient";
 
 interface UserProfile {
   name: string;
@@ -87,7 +88,7 @@ export const FantasyProvider = ({ children }: { children: ReactNode }) => {
     return saved ? JSON.parse(saved) : {
       name: "Alex Morgan",
       email: "zypher464@gmail.com",
-      loggedIn: true,
+      loggedIn: false,
       teamName: "Apex Wanderers",
       country: "England",
       favoriteTeam: "England",
@@ -110,7 +111,19 @@ export const FantasyProvider = ({ children }: { children: ReactNode }) => {
 
   const [fixtures, setFixtures] = useState<Fixture[]>(() => {
     const saved = localStorage.getItem("wc_fantasy_fixtures");
-    return saved ? JSON.parse(saved) : INITIAL_FIXTURES;
+    if (saved) {
+      try {
+        const parsed = JSON.parse(saved) as Fixture[];
+        const hasMatchday1 = parsed.some(f => f.round === "Matchday 1");
+        if (!hasMatchday1) {
+          return INITIAL_FIXTURES;
+        }
+        return parsed;
+      } catch (err) {
+        return INITIAL_FIXTURES;
+      }
+    }
+    return INITIAL_FIXTURES;
   });
 
   const [squad, setSquad] = useState<UserSquad>(() => {
@@ -141,7 +154,7 @@ export const FantasyProvider = ({ children }: { children: ReactNode }) => {
   });
 
   const [activeTab, setActiveTab] = useState<string>("home");
-  const [currentRound, setCurrentRound] = useState<string>("Matchday 2");
+  const [currentRound, setCurrentRound] = useState<string>("Matchday 1");
 
   // Real-time Global and Country Leaderboards managed by LeaderboardService
   const [globalLeaderboard, setGlobalLeaderboard] = useState<LeaderboardEntry[]>([]);
@@ -149,11 +162,77 @@ export const FantasyProvider = ({ children }: { children: ReactNode }) => {
 
   // Head-to-Head schedules
   const [headToHeadSchedule, setHeadToHeadSchedule] = useState<HeadToHeadMatch[]>([
-    { round: "Matchday 1", opponent: "Sacre Bleu XI", opponentFlag: "🇫🇷", opponentPoints: 58, userPoints: 64, result: "WIN" },
+    { round: "Matchday 1", opponent: "Sacre Bleu XI", opponentFlag: "🇫🇷", opponentPoints: 0, userPoints: 0, result: "PENDING" },
     { round: "Matchday 2", opponent: "Mainz Machine", opponentFlag: "🇩🇪", opponentPoints: 0, userPoints: 0, result: "PENDING" },
     { round: "Matchday 3", opponent: "La Furia Roja", opponentFlag: "🇪🇸", opponentPoints: 0, userPoints: 0, result: "PENDING" },
     { round: "Round of 16", opponent: "Oasis USA", opponentFlag: "🇺🇸", opponentPoints: 0, userPoints: 0, result: "PENDING" }
   ]);
+
+  // Synchronize Supabase authentication state with user context model
+  useEffect(() => {
+    const checkUserSession = async () => {
+      const { data: { session } } = await supabase.auth.getSession();
+      if (session) {
+        const loggedUserEmail = session.user?.email || "";
+        const loginName = session.user?.user_metadata?.full_name || loggedUserEmail.split("@")[0];
+        setUser(prev => {
+          if (!prev.loggedIn || prev.email !== loggedUserEmail) {
+            return {
+              ...prev,
+              email: loggedUserEmail,
+              name: loginName,
+              loggedIn: true
+            };
+          }
+          return prev;
+        });
+      } else {
+        setUser(prev => {
+          if (prev.loggedIn) {
+            return {
+              ...prev,
+              loggedIn: false
+            };
+          }
+          return prev;
+        });
+      }
+    };
+
+    checkUserSession();
+
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+      if (session) {
+        const loggedUserEmail = session.user?.email || "";
+        const loginName = session.user?.user_metadata?.full_name || loggedUserEmail.split("@")[0];
+        setUser(prev => {
+          if (!prev.loggedIn || prev.email !== loggedUserEmail) {
+            return {
+              ...prev,
+              email: loggedUserEmail,
+              name: loginName,
+              loggedIn: true
+            };
+          }
+          return prev;
+        });
+      } else {
+        setUser(prev => {
+          if (prev.loggedIn) {
+            return {
+              ...prev,
+              loggedIn: false
+            };
+          }
+          return prev;
+        });
+      }
+    });
+
+    return () => {
+      subscription.unsubscribe();
+    };
+  }, []);
 
   // Persist values on change
   useEffect(() => {
@@ -299,6 +378,7 @@ export const FantasyProvider = ({ children }: { children: ReactNode }) => {
   };
 
   const logout = () => {
+    supabase.auth.signOut().catch(err => console.error("Error signing out:", err));
     setUser(prev => ({
       ...prev,
       loggedIn: false
@@ -770,7 +850,7 @@ export const FantasyProvider = ({ children }: { children: ReactNode }) => {
 
         // Update H2H scores
         setHeadToHeadSchedule(prevH2h => prevH2h.map(m => {
-          if (m.round === "Matchday 2") {
+          if (m.round === "Matchday 1") {
             const oppScore = 20 + Math.floor(Math.random() * 35);
             return {
               ...m,

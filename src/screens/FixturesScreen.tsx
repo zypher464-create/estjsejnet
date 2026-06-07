@@ -3,12 +3,55 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useFantasy } from "../context/FantasyContext";
 import { Fixture, Position } from "../types";
 import { 
   Calendar, Play, RotateCcw, Info, Sparkles, ChevronLeft, ChevronRight, HelpCircle
 } from "lucide-react";
+
+function KickoffCountdown({ datetime }: { datetime?: string }) {
+  const [timeLeft, setTimeLeft] = useState<string>("");
+
+  useEffect(() => {
+    if (!datetime) return;
+
+    const calculateTime = () => {
+      // Using simulated time as of June 7, 2026. The actual environment baseline is Date.now()
+      const now = Date.now();
+      const kickoff = new Date(datetime).getTime();
+      const diff = kickoff - now;
+
+      if (diff <= 0) {
+        setTimeLeft("");
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+
+      let parts: string[] = [];
+      if (days > 0) parts.push(`${days}d`);
+      if (hours > 0) parts.push(`${hours}h`);
+      parts.push(`${minutes}m`);
+
+      setTimeLeft(parts.join(" "));
+    };
+
+    calculateTime();
+    const interval = setInterval(calculateTime, 30000);
+    return () => clearInterval(interval);
+  }, [datetime]);
+
+  if (!timeLeft) return null;
+
+  return (
+    <span className="text-[8px] text-amber-400 font-mono font-bold bg-amber-550/10 px-2 py-0.5 rounded-full border border-amber-500/20 shadow-sm animate-pulse whitespace-nowrap">
+      ⌛ {timeLeft}
+    </span>
+  );
+}
 
 export default function FixturesScreen() {
   const { fixtures, players, squad } = useFantasy();
@@ -100,7 +143,7 @@ export default function FixturesScreen() {
               <ChevronLeft className="w-4 h-4" />
             </button>
             <span className="text-xs font-extrabold tracking-wider text-slate-200">
-              Round 1
+              Matchday 1
             </span>
             <button className="text-slate-500 hover:text-white transition cursor-pointer">
               <ChevronRight className="w-4 h-4" />
@@ -151,11 +194,22 @@ export default function FixturesScreen() {
                             </span>
                           </div>
 
-                          {/* Kickoff time center badge (results/scores removed) */}
-                          <div className="col-span-2 flex justify-center shrink-0">
-                            <div className={`text-[11px] font-mono font-black text-slate-150 bg-[#16161c] px-3.5 py-1 rounded-xl border ${groupColors.border} shadow tracking-wider text-center`}>
-                              {f.time}
-                            </div>
+                          {/* Scores or Kickoff center badge */}
+                          <div className="col-span-2 flex flex-col items-center justify-center shrink-0 gap-1 mx-1">
+                            {f.status === "FINISHED" ? (
+                              <div className="text-[11px] font-mono font-black text-amber-400 bg-slate-900 px-3 py-1 rounded-xl border border-slate-800 shadow min-w-[50px] text-center">
+                                {f.homeScore !== undefined ? `${f.homeScore} - ${f.awayScore}` : "FT"}
+                              </div>
+                            ) : f.status === "LIVE" ? (
+                              <div className="text-[11px] font-mono font-black text-emerald-450 bg-emerald-500/10 px-2.5 py-1 rounded-xl border border-emerald-500/20 shadow min-w-[50px] text-center animate-pulse flex items-center gap-1 justify-center">
+                                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping"></span>
+                                {f.homeScore !== undefined ? `${f.homeScore} - ${f.awayScore}` : "LIVE"}
+                              </div>
+                            ) : (
+                              <div className={`text-[11px] font-mono font-black text-slate-150 bg-[#16161c] px-3.5 py-1 rounded-xl border ${groupColors.border} shadow tracking-wider text-center`}>
+                                {f.time}
+                              </div>
+                            )}
                           </div>
 
                           {/* Away team */}
@@ -170,11 +224,24 @@ export default function FixturesScreen() {
 
                         </div>
 
-                        {/* Group badge centered bottom style matching the mockup */}
-                        <div className="flex justify-center -mt-1">
+                        {/* Group and Countdown badges row */}
+                        <div className="flex items-center gap-2 justify-center -mt-1 flex-wrap">
                           <span className={`text-[8px] font-black uppercase px-2.5 py-0.5 rounded-full border tracking-widest ${groupColors.border} ${groupColors.text} ${groupColors.bg}`}>
                             {f.group || "Group"}
                           </span>
+                          {f.status === "UPCOMING" && (
+                            <KickoffCountdown datetime={f.kickoff_datetime} />
+                          )}
+                          {f.status === "LIVE" && (
+                            <span className="text-[8px] font-black uppercase bg-red-500/10 text-red-400 border border-red-500/20 px-2.5 py-0.5 rounded-full tracking-widest animate-pulse">
+                              LIVE {f.minute ? `${f.minute}'` : ""}
+                            </span>
+                          )}
+                          {f.status === "FINISHED" && (
+                            <span className="text-[8px] font-black uppercase bg-slate-800 text-slate-400 border border-slate-700 px-2.5 py-0.5 rounded-full tracking-widest">
+                              FINISHED
+                            </span>
+                          )}
                         </div>
 
                       </div>

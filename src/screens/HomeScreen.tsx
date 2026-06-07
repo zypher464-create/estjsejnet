@@ -216,7 +216,7 @@ export default function HomeScreen() {
               Live Match Centre (Interactive Simulator)
             </h3>
             <p className="text-xs text-slate-400 leading-relaxed mt-0.5">
-              Simulate Matchday 2 live action! Tap "Trigger Match Minute Tick" below to accelerate game time, generate player goals, receive yellow cards, and observe your points update instantly!
+              Simulate Matchday 1 live action! Tap "Trigger Match Minute Tick" below to accelerate game time, generate player goals, receive yellow cards, and observe your points update instantly!
             </p>
           </div>
 

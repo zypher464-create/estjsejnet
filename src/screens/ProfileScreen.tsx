@@ -5,10 +5,10 @@
 
 import React from "react";
 import { useFantasy } from "../context/FantasyContext";
-import { Award, Trophy, ChevronRight, CheckCircle2, TrendingUp, Calendar, Zap, AlertTriangle } from "lucide-react";
+import { Award, Trophy, ChevronRight, CheckCircle2, TrendingUp, Calendar, Zap, AlertTriangle, LogOut } from "lucide-react";
 
 export default function ProfileScreen() {
-  const { user, achievements, headToHeadSchedule } = useFantasy();
+  const { user, achievements, headToHeadSchedule, logout } = useFantasy();
 
   // Simulated round performance indexes
   const performanceLogs = [
@@ -42,25 +42,36 @@ export default function ProfileScreen() {
         <div className="lg:col-span-5 flex flex-col gap-6">
           
           {/* Section A: Manager card */}
-          <div className="bg-slate-900 border border-slate-800 rounded-3xl p-6 shadow-md flex items-center gap-4 relative overflow-hidden bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-emerald-950/20 via-slate-900 to-slate-900">
-            <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-emerald-500 to-teal-400 flex items-center justify-center text-white text-2xl font-black font-mono shadow">
-              {user.name.charAt(0).toUpperCase()}
+          <div className="bg-slate-900 border border-slate-800 rounded-3xl p-6 shadow-md flex flex-col gap-4 relative overflow-hidden bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-emerald-950/20 via-slate-900 to-slate-900 animate-fade-in">
+            <div className="flex items-center gap-4">
+              <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-emerald-500 to-teal-400 flex items-center justify-center text-white text-2xl font-black font-mono shadow">
+                {user.name.charAt(0).toUpperCase()}
+              </div>
+              <div>
+                <h3 className="font-sans font-bold text-slate-100 flex items-center gap-1">
+                  {user.name}
+                  {user.isPro && (
+                    <span className="text-[9px] bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 px-1.5 py-0.5 rounded uppercase font-black tracking-wider animate-pulse">
+                      PRO
+                    </span>
+                  )}
+                </h3>
+                <p className="text-xs font-semibold text-slate-400">{user.teamName}</p>
+                <p className="text-[10px] text-slate-500 flex items-center gap-1 mt-0.5 font-mono">
+                  <span>{user.flag}</span>
+                  <span>{user.country} League manager</span>
+                </p>
+              </div>
             </div>
-            <div>
-              <h3 className="font-sans font-bold text-slate-100 flex items-center gap-1">
-                {user.name}
-                {user.isPro && (
-                  <span className="text-[9px] bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 px-1.5 py-0.5 rounded uppercase font-black tracking-wider">
-                    PRO
-                  </span>
-                )}
-              </h3>
-              <p className="text-xs font-semibold text-slate-400">{user.teamName}</p>
-              <p className="text-[10px] text-slate-500 flex items-center gap-1 mt-0.5 font-mono">
-                <span>{user.flag}</span>
-                <span>{user.country} League manager</span>
-              </p>
-            </div>
+
+            <button 
+              type="button"
+              onClick={() => logout()}
+              className="mt-2 w-full py-2.5 px-4 bg-slate-950 border border-slate-850 hover:bg-slate-900 hover:border-rose-500/30 text-rose-500 hover:text-rose-450 text-[11px] font-black uppercase tracking-wider rounded-xl transition flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <LogOut className="w-3.5 h-3.5 text-rose-500" />
+              <span>Sign Out & Switch Account</span>
+            </button>
           </div>
 
           {/* Section B: Statistical scores indices */}

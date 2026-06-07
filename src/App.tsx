@@ -8,10 +8,11 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React from "react";
+import React, { useState } from "react";
 import { FantasyProvider, useFantasy } from "./context/FantasyContext";
 import Header from "./components/Header";
 import Navigation from "./components/Navigation";
+import LandingScreen from "./screens/LandingScreen";
 import AuthScreen from "./screens/AuthScreen";
 import HomeScreen from "./screens/HomeScreen";
 import SquadScreen from "./screens/SquadScreen";
@@ -22,6 +23,18 @@ import SubscriptionScreen from "./screens/SubscriptionScreen";
 
 function AppContent() {
   const { user, activeTab } = useFantasy();
+  const [passedLanding, setPassedLanding] = useState<boolean>(() => {
+    return sessionStorage.getItem("wc_landing_passed") === "true";
+  });
+
+  const handleEnterApp = () => {
+    setPassedLanding(true);
+    sessionStorage.setItem("wc_landing_passed", "true");
+  };
+
+  if (!passedLanding) {
+    return <LandingScreen onEnterApp={handleEnterApp} isLoggedIn={user.loggedIn} />;
+  }
 
   if (!user.loggedIn) {
     return <AuthScreen />;
@@ -29,6 +42,7 @@ function AppContent() {
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans select-none pb-20 md:pb-0">
+
       {/* Universal Top Header */}
       <Header />
 

@@ -48,6 +48,12 @@ export interface Fixture {
   goals?: { player: string; time: number; team: "home" | "away" }[];
   cards?: { player: string; type: "yellow" | "red"; time: number; team: "home" | "away" }[];
   minute?: number; // active minute if LIVE
+  
+  // New fields for database / user requests
+  kickoff_datetime?: string;
+  matchday?: number;
+  group_name?: string;
+  fantasy_points?: number;
 }
 
 export interface UserSquad {
