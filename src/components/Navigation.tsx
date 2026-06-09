@@ -5,7 +5,7 @@
 
 import React from "react";
 import { useFantasy } from "../context/FantasyContext";
-import { Home, Calendar, Users, Shield, Award, Sparkles, User, Settings } from "lucide-react";
+import { Home, Calendar, Users, Shield, Award, Sparkles, User, Settings, Briefcase } from "lucide-react";
 
 export default function Navigation() {
   const { activeTab, setActiveTab, user } = useFantasy();
@@ -13,10 +13,12 @@ export default function Navigation() {
   const navItems = [
     { id: "home", label: "Dashboard", icon: Home },
     { id: "squad", label: "My Squad", icon: Shield },
+    { id: "ai-coach", label: "AI Coach", icon: Sparkles, highlight: true },
     { id: "fixtures", label: "Fixtures", icon: Calendar },
     { id: "leagues", label: "Leagues", icon: Users },
     { id: "profile", label: "History", icon: Award },
-    { id: "subscription", label: "PRO Center", icon: Sparkles, highlight: true }
+    { id: "subscription", label: "PRO Center", icon: Sparkles },
+    { id: "pitch", label: "Masterplan", icon: Briefcase }
   ];
 
   return (

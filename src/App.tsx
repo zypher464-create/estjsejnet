@@ -20,6 +20,8 @@ import FixturesScreen from "./screens/FixturesScreen";
 import LeaguesScreen from "./screens/LeaguesScreen";
 import ProfileScreen from "./screens/ProfileScreen";
 import SubscriptionScreen from "./screens/SubscriptionScreen";
+import PitchDeckScreen from "./screens/PitchDeckScreen";
+import AIScoutScreen from "./screens/AIScoutScreen";
 
 function AppContent() {
   const { user, activeTab } = useFantasy();
@@ -60,6 +62,8 @@ function AppContent() {
           {activeTab === "leagues" && <LeaguesScreen />}
           {activeTab === "profile" && <ProfileScreen />}
           {activeTab === "subscription" && <SubscriptionScreen />}
+          {activeTab === "pitch" && <PitchDeckScreen />}
+          {activeTab === "ai-coach" && <AIScoutScreen />}
         </main>
 
       </div>
